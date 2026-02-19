@@ -1,0 +1,124 @@
+{
+    "juego": {
+        "ruta_ejecutable": "C:/PokemonAnil/Game.exe",
+        "titulo_ventana": "Pokémon Añil",
+        "carpeta_juego": "C:/PokemonAnil",
+        "comentario": "CAMBIA las rutas a donde tengas instalado Pokémon Añil 4.0. El titulo_ventana debe coincidir con lo que pone en la barra de título."
+    },
+
+    "teclas_juego": {
+        "comentario": "Teclas de Pokémon Añil (RPG Maker XP / Essentials). C y Z confirman, X cancela.",
+        "CONFIRMAR": "c",
+        "CANCELAR": "x",
+        "CONFIRMAR_ALT": "z",
+        "UP": "up",
+        "DOWN": "down",
+        "LEFT": "left",
+        "RIGHT": "right",
+        "CORRER": "x",
+        "MENU": "x",
+        "REGISTRADO": "s",
+        "SPEED_UP": "q",
+        "comentario_speed": "En Añil 4.0 la Q puede acelerar. Si no funciona, déjalo vacío."
+    },
+
+    "reset": {
+        "metodo": "cerrar_y_abrir",
+        "comentario_metodos": "cerrar_y_abrir = mata el proceso y reabre Game.exe (más fiable). soft_reset = F12 (no funciona en todas las versiones de Añil).",
+        "tecla_soft_reset": "f12",
+        "delay_arranque_seg": 8.0,
+        "comentario_arranque": "En PC viejos con poca RAM, aumentar a 10-15s. Añil tarda en cargar.",
+
+        "secuencia_cargar_partida": [
+            {"accion": "esperar", "segundos": 2.0, "descripcion": "Esperar pantalla de título de Añil"},
+            {"accion": "tecla", "tecla": "CONFIRMAR", "descripcion": "Pasar pantalla de título"},
+            {"accion": "esperar", "segundos": 1.0, "descripcion": "Esperar menú (Nueva Partida / Continuar)"},
+            {"accion": "tecla", "tecla": "CONFIRMAR", "descripcion": "Seleccionar 'Continuar' (es la primera opción si ya tienes partida)"},
+            {"accion": "esperar", "segundos": 3.0, "descripcion": "Esperar a que cargue la partida y aparezca el mundo"}
+        ],
+        "comentario_secuencia": "Secuencia para Añil 4.0: Título → Continuar. Si tu Añil tiene intro o splash screens extra, añade más pasos de 'tecla CONFIRMAR' para saltarlos."
+    },
+
+    "pokemon_deseados": {
+        "comentario": "Pokémon que buscas en Añil 4.0 (randomizado). Quita/añade los que quieras. Nombres en minúscula y en ESPAÑOL (así aparecen en Añil).",
+        "lista": [
+            "mewtwo",
+            "mew",
+            "lugia",
+            "ho-oh",
+            "rayquaza",
+            "groudon",
+            "kyogre",
+            "dialga",
+            "palkia",
+            "giratina",
+            "reshiram",
+            "zekrom",
+            "xerneas",
+            "yveltal",
+            "arceus",
+            "deoxys",
+            "latios",
+            "latias",
+            "suicune",
+            "entei",
+            "raikou",
+            "zapdos",
+            "articuno",
+            "moltres",
+            "darkrai",
+            "cresselia",
+            "heatran",
+            "regigigas",
+            "celebi",
+            "jirachi",
+            "victini",
+            "genesect",
+            "volcanion",
+            "hoopa",
+            "dragonite",
+            "tyranitar",
+            "salamence",
+            "metagross",
+            "garchomp",
+            "hydreigon",
+            "goodra",
+            "kommo-o",
+            "dragapult"
+        ],
+        "comentario_nombres": "Añil está en español. Los nombres deberían coincidir. Si alguno aparece diferente en pantalla, ajústalo aquí."
+    },
+
+    "deteccion": {
+        "metodo": "ocr",
+        "region_nombre_pokemon": {
+            "comentario": "Zona del nombre del Pokémon ENEMIGO en la barra de vida (arriba a la izquierda en combate). Valores aprox. para Añil a resolución por defecto. USA 'python calibrar.py' para ajustar exactamente.",
+            "x": 8,
+            "y": 36,
+            "width": 180,
+            "height": 30
+        },
+        "umbral_confianza_ocr": 0.55,
+        "comentario_ocr": "0.55 es más permisivo para la fuente pixelada de Añil. Si da falsos positivos sube a 0.65."
+    },
+
+    "automatizacion": {
+        "max_intentos": 9999,
+        "delay_entre_acciones_seg": 0.3,
+        "guardar_capturas_pantalla": true,
+        "carpeta_capturas": "./capturas",
+        "sonido_al_encontrar": true
+    },
+
+    "secuencia_encuentro": {
+        "comentario": "Surf en Añil 4.0: moverse izquierda/derecha en el agua. Partida guardada ya haciendo surf.",
+        "direccion_ida": "LEFT",
+        "direccion_vuelta": "RIGHT",
+        "pasos": [
+            {"accion": "tecla", "tecla": "LEFT", "duracion": 0.3, "descripcion": "Moverse a la izquierda surfeando"},
+            {"accion": "esperar_encuentro", "timeout": 25, "descripcion": "Surfear izquierda/derecha hasta que aparezca un encuentro"},
+            {"accion": "esperar", "segundos": 3.5, "descripcion": "Esperar animación de batalla de Añil"},
+            {"accion": "captura_pantalla", "descripcion": "Capturar pantalla y leer nombre del Pokémon enemigo"}
+        ]
+    }
+}

@@ -1,0 +1,64 @@
+# ============================================================================
+# Docker Compose - Pokémon Nuzlocke Auto-Reset
+# Configuración optimizada para PCs viejos con poca RAM
+# ============================================================================
+
+version: '3.8'
+
+services:
+  pokemon-autoReset:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pokemon-nuzlocke-bot
+    
+    # Limitar recursos para PC viejo
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'      # Máximo 2 CPUs
+          memory: 2G       # Máximo 2GB RAM
+        reservations:
+          cpus: '1.0'      # Mínimo 1 CPU
+          memory: 1G       # Mínimo 1GB RAM
+    
+    # Variables de entorno
+    environment:
+      - DISPLAY=${DISPLAY:-:0}  # Para X11 forwarding (captura de pantalla)
+      - OLLAMA_NUM_THREADS=2    # Limitar threads del LLM
+      - OLLAMA_NUM_GPU=0        # Sin GPU (CPU only)
+    
+    # Volúmenes persistentes
+    volumes:
+      # Configuración (editable desde el host)
+      - ./config.json:/app/config.json
+      # Capturas de pantalla
+      - ./capturas:/app/capturas
+      # Caché de modelos Ollama (para no redescargar)
+      - ollama-models:/root/.ollama
+      # Socket de X11 para captura de pantalla
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    
+    # Acceso a la pantalla del host (para pyautogui)
+    network_mode: host
+    
+    # Privilegios necesarios para:
+    # - Captura de pantalla
+    # - Control de ventanas (pygetwindow)
+    # - Envío de teclas (keyboard)
+    privileged: true
+    
+    # Dispositivos de entrada (teclado/ratón virtuales)
+    devices:
+      - /dev/input:/dev/input
+    
+    # Comando por defecto
+    command: python main.py
+    
+    # Reiniciar si falla
+    restart: unless-stopped
+
+# Volúmenes nombrados
+volumes:
+  ollama-models:
+    driver: local

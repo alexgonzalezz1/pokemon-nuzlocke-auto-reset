@@ -1,0 +1,36 @@
+# No versionar estos archivos
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Capturas de pantalla
+capturas/
+*.png
+*.jpg
+
+# Configuración local (puede tener rutas específicas)
+config.local.json
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Ollama models cache (muy pesado)
+.ollama/

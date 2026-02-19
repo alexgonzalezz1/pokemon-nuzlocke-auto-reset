@@ -1,0 +1,11 @@
+# Dependencias para el script de automatización Pokémon (Game.exe)
+pyautogui>=0.9.54          # Capturas de pantalla
+Pillow>=10.0.0             # Procesamiento de imágenes
+pytesseract>=0.3.10        # OCR para leer texto de la pantalla
+opencv-python>=4.8.0       # Procesamiento avanzado de imágenes
+pygetwindow>=0.0.9         # Buscar y enfocar ventanas
+keyboard>=0.13.5           # Enviar teclas a la ventana del juego
+psutil>=5.9.0              # Gestión de procesos (cerrar/abrir Game.exe)
+colorama>=0.4.6            # Colores en terminal
+rapidfuzz>=3.0.0           # Matching difuso de nombres (tolera errores OCR)
+ollama>=0.1.6              # LLM local para corrección inteligente (opcional)
